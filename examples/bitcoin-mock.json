@@ -1,0 +1,130 @@
+{
+  "question": "Is Bitcoin above $50,000?",
+  "verdict": "NO",
+  "confidence": 0.9,
+  "calculation": "Bitcoin: $48,977 now, threshold $50,000 (above) — the price does not meet the threshold right now (gap $1,023).",
+  "deterministic": {
+    "verdict": "NO",
+    "confidence": 0.9,
+    "calculation": "Bitcoin: $48,977 now, threshold $50,000 (above) — the price does not meet the threshold right now (gap $1,023).",
+    "basis": "bitcoin-current"
+  },
+  "crossCheck": "[MOCK verifier] Cross-check (placeholder — live mode runs a second model on SN 64 Chutes):\n- AGREE/DISAGREE cannot be given without a live second opinion.\n- Weakest link: the verdict above comes from the deterministic check of the primary records, not from an LLM judge.\n- Evidence quoted: [1] CoinGecko — Bitcoin price (USD) (https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd, 2026-12-04T19:01:30.104Z): Bitcoin is $48,977 ",
+  "evidence": [
+    {
+      "fact": "Bitcoin is $48,977 (CoinGecko simple price API, 2026-12-04).",
+      "source": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd",
+      "fetchedAt": "2026-12-04T19:01:30.104Z",
+      "label": "CoinGecko — Bitcoin price (USD)"
+    }
+  ],
+  "socialLeads": [],
+  "subnetsUsed": [
+    {
+      "role": "planner",
+      "netuid": 64,
+      "subnet": "Chutes (SN 64)",
+      "live": true
+    },
+    {
+      "role": "searcher",
+      "netuid": 22,
+      "subnet": "Desearch (SN 22)",
+      "live": true,
+      "status": "key missing — fallback search used"
+    },
+    {
+      "role": "data",
+      "netuid": 13,
+      "subnet": "Data Universe (SN 13)",
+      "live": true,
+      "status": "key missing — skipped"
+    },
+    {
+      "role": "reasoner",
+      "netuid": 64,
+      "subnet": "Chutes (SN 64)",
+      "live": true
+    },
+    {
+      "role": "verifier",
+      "netuid": 64,
+      "subnet": "Chutes (SN 64) — second model, same subnet",
+      "live": true
+    }
+  ],
+  "registry": [
+    {
+      "netuid": 13,
+      "name": "Data Universe",
+      "live": true,
+      "status": "active",
+      "participants": 256,
+      "tempo": 360,
+      "website": "https://datauniverse.macrocosmos.ai/",
+      "repo": "https://github.com/macrocosm-os/data-universe"
+    },
+    {
+      "netuid": 22,
+      "name": "Desearch",
+      "live": true,
+      "status": "active",
+      "participants": 256,
+      "tempo": 360,
+      "website": "https://desearch.ai",
+      "repo": "https://github.com/datura-ai/desearch"
+    },
+    {
+      "netuid": 64,
+      "name": "Chutes",
+      "live": true,
+      "status": "active",
+      "participants": 256,
+      "tempo": 360,
+      "website": "https://chutes.ai",
+      "repo": "https://github.com/chutesai/chutes"
+    }
+  ],
+  "steps": [
+    {
+      "step": "registry",
+      "detail": "Live registry checked: 3/3 project subnets live"
+    },
+    {
+      "step": "planner",
+      "detail": "[MOCK planner] Plan (placeholder — live mode runs this on SN 64 Chutes):\n- Resolution criterion: the threshold stated in the question.\n- Primary source: the official record for the thing being measured (see evidence below), not news coverage.\n- Queries: official statistics / forecast / release index"
+    },
+    {
+      "step": "searcher",
+      "detail": "Fallback web search: 0 hits (Desearch key not configured)"
+    },
+    {
+      "step": "dataverse",
+      "detail": "SN 13 skipped (no MC_API key)"
+    },
+    {
+      "step": "deterministic",
+      "detail": "NO (confidence 0.9, basis: bitcoin-current)"
+    },
+    {
+      "step": "reasoner",
+      "detail": "[MOCK reasoner] Reasoning (placeholder — live mode runs this on SN 64 Chutes):\n- [1] CoinGecko — Bitcoin price (USD) (https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd, 2026-12-04T19:01:30.104Z): Bitcoin is $48,977 (CoinGecko simple price API, 2026-12-04).\nVerdict: see the "
+    },
+    {
+      "step": "verifier",
+      "detail": "SN 64 second-model cross-check (SN 1 Apex chat API retired)"
+    }
+  ],
+  "mock": true,
+  "mockNotice": "MOCK — no live Bittensor subnet call was made (no gateway API key configured). Set CHUTES_API_KEY in .env to call live subnets on SN 64 Chutes."
+}
+
+--- SUMMARY ---
+Question: Is Bitcoin above $50,000?
+Verdict:  NO (MOCK — no live subnet call)
+Confidence: 0.9 (basis: bitcoin-current)
+Calculation: Bitcoin: $48,977 now, threshold $50,000 (above) — the price does not meet the threshold right now (gap $1,023).
+Evidence items: 1
+ - [CoinGecko — Bitcoin price (USD)] https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd
+Subnets used: SN 64 Chutes (SN 64), SN 22 Desearch (SN 22) (key missing — fallback search used), SN 13 Data Universe (SN 13) (key missing — skipped), SN 64 Chutes (SN 64), SN 64 Chutes (SN 64) — second model, same subnet
+Distinct subnets: 3 → multi-subnet bonus +6

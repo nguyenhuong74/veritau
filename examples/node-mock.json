@@ -1,0 +1,130 @@
+{
+  "question": "Has Node.js v26.14.0 been released?",
+  "verdict": "YES",
+  "confidence": 0.95,
+  "calculation": "Node.js v26.14.0 was released on 2026-11-30 (LTS: Lithium, npm 11.21.3). It is listed in the official release index. The question asks whether it has been released, and the official release index lists it — settled by the primary record.",
+  "deterministic": {
+    "verdict": "YES",
+    "confidence": 0.95,
+    "calculation": "Node.js v26.14.0 was released on 2026-11-30 (LTS: Lithium, npm 11.21.3). It is listed in the official release index. The question asks whether it has been released, and the official release index lists it — settled by the primary record.",
+    "basis": "release-index"
+  },
+  "crossCheck": "[MOCK verifier] Cross-check (placeholder — live mode runs a second model on SN 64 Chutes):\n- AGREE/DISAGREE cannot be given without a live second opinion.\n- Weakest link: the verdict above comes from the deterministic check of the primary records, not from an LLM judge.\n- Evidence quoted: [1] Node.js release index (https://nodejs.org/dist/index.json, 2026-12-04T19:01:34.090Z): Node.js v26.14.0 was released on 2026-11-30 (LTS: Lithium, npm 11.21.3",
+  "evidence": [
+    {
+      "fact": "Node.js v26.14.0 was released on 2026-11-30 (LTS: Lithium, npm 11.21.3). It is listed in the official release index.",
+      "source": "https://nodejs.org/dist/index.json",
+      "fetchedAt": "2026-12-04T19:01:34.090Z",
+      "label": "Node.js release index"
+    }
+  ],
+  "socialLeads": [],
+  "subnetsUsed": [
+    {
+      "role": "planner",
+      "netuid": 64,
+      "subnet": "Chutes (SN 64)",
+      "live": true
+    },
+    {
+      "role": "searcher",
+      "netuid": 22,
+      "subnet": "Desearch (SN 22)",
+      "live": true,
+      "status": "key missing — fallback search used"
+    },
+    {
+      "role": "data",
+      "netuid": 13,
+      "subnet": "Data Universe (SN 13)",
+      "live": true,
+      "status": "key missing — skipped"
+    },
+    {
+      "role": "reasoner",
+      "netuid": 64,
+      "subnet": "Chutes (SN 64)",
+      "live": true
+    },
+    {
+      "role": "verifier",
+      "netuid": 64,
+      "subnet": "Chutes (SN 64) — second model, same subnet",
+      "live": true
+    }
+  ],
+  "registry": [
+    {
+      "netuid": 13,
+      "name": "Data Universe",
+      "live": true,
+      "status": "active",
+      "participants": 256,
+      "tempo": 360,
+      "website": "https://datauniverse.macrocosmos.ai/",
+      "repo": "https://github.com/macrocosm-os/data-universe"
+    },
+    {
+      "netuid": 22,
+      "name": "Desearch",
+      "live": true,
+      "status": "active",
+      "participants": 256,
+      "tempo": 360,
+      "website": "https://desearch.ai",
+      "repo": "https://github.com/datura-ai/desearch"
+    },
+    {
+      "netuid": 64,
+      "name": "Chutes",
+      "live": true,
+      "status": "active",
+      "participants": 256,
+      "tempo": 360,
+      "website": "https://chutes.ai",
+      "repo": "https://github.com/chutesai/chutes"
+    }
+  ],
+  "steps": [
+    {
+      "step": "registry",
+      "detail": "Live registry checked: 3/3 project subnets live"
+    },
+    {
+      "step": "planner",
+      "detail": "[MOCK planner] Plan (placeholder — live mode runs this on SN 64 Chutes):\n- Resolution criterion: the threshold stated in the question.\n- Primary source: the official record for the thing being measured (see evidence below), not news coverage.\n- Queries: official statistics / forecast / release index"
+    },
+    {
+      "step": "searcher",
+      "detail": "Fallback web search: 0 hits (Desearch key not configured)"
+    },
+    {
+      "step": "dataverse",
+      "detail": "SN 13 skipped (no MC_API key)"
+    },
+    {
+      "step": "deterministic",
+      "detail": "YES (confidence 0.95, basis: release-index)"
+    },
+    {
+      "step": "reasoner",
+      "detail": "[MOCK reasoner] Reasoning (placeholder — live mode runs this on SN 64 Chutes):\n- [1] Node.js release index (https://nodejs.org/dist/index.json, 2026-12-04T19:01:34.090Z): Node.js v26.14.0 was released on 2026-11-30 (LTS: Lithium, npm 11.21.3). It is listed in the official release index.\nVerdict: see"
+    },
+    {
+      "step": "verifier",
+      "detail": "SN 64 second-model cross-check (SN 1 Apex chat API retired)"
+    }
+  ],
+  "mock": true,
+  "mockNotice": "MOCK — no live Bittensor subnet call was made (no gateway API key configured). Set CHUTES_API_KEY in .env to call live subnets on SN 64 Chutes."
+}
+
+--- SUMMARY ---
+Question: Has Node.js v26.14.0 been released?
+Verdict:  YES (MOCK — no live subnet call)
+Confidence: 0.95 (basis: release-index)
+Calculation: Node.js v26.14.0 was released on 2026-11-30 (LTS: Lithium, npm 11.21.3). It is listed in the official release index. The question asks whether it has been released, and the official release index lists it — settled by the primary record.
+Evidence items: 1
+ - [Node.js release index] https://nodejs.org/dist/index.json
+Subnets used: SN 64 Chutes (SN 64), SN 22 Desearch (SN 22) (key missing — fallback search used), SN 13 Data Universe (SN 13) (key missing — skipped), SN 64 Chutes (SN 64), SN 64 Chutes (SN 64) — second model, same subnet
+Distinct subnets: 3 → multi-subnet bonus +6

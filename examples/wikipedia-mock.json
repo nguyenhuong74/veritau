@@ -1,0 +1,118 @@
+{
+  "question": "Will English Wikipedia reach 7,275,500 articles by Dec 10, 2026?",
+  "verdict": "UNCLEAR",
+  "confidence": 0,
+  "calculation": "[MOCK reasoner] I received: \"Market question: Will English Wikipedia reach 7,275,500 articles by Dec 10, 2026?\n\nEvidence:\n[1] English Wikipedia article count (https://en.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics&format=json, 2026-12-04T18:28:10.993Z): English Wikipedia has 7273381 articles (siteinfo API, 2026-12-04).\"\nIn live mode this step runs on a Bittensor subnet via the configured gateway (see src/adapters/gateway.mjs SUBNETS).\nWithout an API key I cannot call it, so I return this labelled placeholder instead of inventing an answer.",
+  "crossCheck": "[MOCK verifier] I received: \"Market question: Will English Wikipedia reach 7,275,500 articles by Dec 10, 2026?\n\nEvidence:\n[1] English Wikipedia article count (https://en.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics&format=json, 2026-12-04T18:28:10.993Z): English Wikipedia has 7273381 articles (siteinfo API, 2026-12-04).\n\nFirst verdict:\n[MOCK reasoner] I received: \"Market question: Will English Wikipedi\"\nIn live mode this step runs on a Bittensor subnet via the configured gateway (see src/adapters/gateway.mjs SUBNETS).\nWithout an API key I cannot call it, so I return this labelled placeholder instead of inventing an answer.",
+  "evidence": [
+    {
+      "fact": "English Wikipedia has 7273381 articles (siteinfo API, 2026-12-04).",
+      "source": "https://en.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics&format=json",
+      "fetchedAt": "2026-12-04T18:28:10.993Z",
+      "label": "English Wikipedia article count"
+    }
+  ],
+  "socialLeads": [],
+  "subnetsUsed": [
+    {
+      "role": "planner",
+      "netuid": 64,
+      "subnet": "Chutes (SN 64)",
+      "live": true
+    },
+    {
+      "role": "searcher",
+      "netuid": 22,
+      "subnet": "Desearch (SN 22)",
+      "live": true,
+      "status": "key missing — fallback search used"
+    },
+    {
+      "role": "data",
+      "netuid": 13,
+      "subnet": "Data Universe (SN 13)",
+      "live": true,
+      "status": "key missing — skipped"
+    },
+    {
+      "role": "reasoner",
+      "netuid": 64,
+      "subnet": "Chutes (SN 64)",
+      "live": true
+    },
+    {
+      "role": "verifier",
+      "netuid": 64,
+      "subnet": "Chutes (SN 64) — second model, same subnet",
+      "live": true
+    }
+  ],
+  "registry": [
+    {
+      "netuid": 13,
+      "name": "Data Universe",
+      "live": true,
+      "status": "active",
+      "participants": 256,
+      "tempo": 360,
+      "website": "https://datauniverse.macrocosmos.ai/",
+      "repo": "https://github.com/macrocosm-os/data-universe"
+    },
+    {
+      "netuid": 22,
+      "name": "Desearch",
+      "live": true,
+      "status": "active",
+      "participants": 256,
+      "tempo": 360,
+      "website": "https://desearch.ai",
+      "repo": "https://github.com/datura-ai/desearch"
+    },
+    {
+      "netuid": 64,
+      "name": "Chutes",
+      "live": true,
+      "status": "active",
+      "participants": 256,
+      "tempo": 360,
+      "website": "https://chutes.ai",
+      "repo": "https://github.com/chutesai/chutes"
+    }
+  ],
+  "steps": [
+    {
+      "step": "registry",
+      "detail": "Live registry checked: 3/3 project subnets live"
+    },
+    {
+      "step": "planner",
+      "detail": "[MOCK planner] I received: \"Will English Wikipedia reach 7,275,500 articles by Dec 10, 2026?\"\nIn live mode this step runs on a Bittensor subnet via the configured gateway (see src/adapters/gateway.mjs SUBNETS).\nWithout an API key I cannot call it, so I return this labelled placeholder instead of inv"
+    },
+    {
+      "step": "searcher",
+      "detail": "Fallback web search: 0 hits (Desearch key not configured)"
+    },
+    {
+      "step": "dataverse",
+      "detail": "SN 13 skipped (no MC_API key)"
+    },
+    {
+      "step": "reasoner",
+      "detail": "[MOCK reasoner] I received: \"Market question: Will English Wikipedia reach 7,275,500 articles by Dec 10, 2026?\n\nEvidence:\n[1] English Wikipedia article count (https://en.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics&format=json, 2026-12-04T18:28:10.993Z): English Wikipedia has"
+    },
+    {
+      "step": "verifier",
+      "detail": "SN 64 second-model cross-check (SN 1 Apex chat API retired)"
+    }
+  ],
+  "mock": true,
+  "mockNotice": "MOCK — no live Bittensor subnet call was made (no gateway API key configured). Set CHUTES_API_KEY or CORCEL_API_KEY in .env to call live subnets."
+}
+
+--- SUMMARY ---
+Question: Will English Wikipedia reach 7,275,500 articles by Dec 10, 2026?
+Verdict:  UNCLEAR (MOCK — no live subnet call)
+Evidence items: 1
+ - [English Wikipedia article count] https://en.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics&format=json
+Subnets used: SN 64 Chutes (SN 64), SN 22 Desearch (SN 22) (key missing — fallback search used), SN 13 Data Universe (SN 13) (key missing — skipped), SN 64 Chutes (SN 64), SN 64 Chutes (SN 64) — second model, same subnet
+Distinct subnets: 3 → multi-subnet bonus +6

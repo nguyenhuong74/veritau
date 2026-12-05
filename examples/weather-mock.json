@@ -1,0 +1,212 @@
+{
+  "question": "Will the low temperature in Central Park be below 32°F on Dec 10, 2026?",
+  "verdict": "UNCLEAR",
+  "confidence": 0.4,
+  "calculation": "Open-Meteo forecast for 2026-12-10: low 41.8°F / high 47.1°F, threshold 32°F (below — asking about the low), gap +9.8°F. A forecast is a model prediction, not the measured low — the market resolves on the actual temperature, so this does not settle it.",
+  "deterministic": {
+    "verdict": "UNCLEAR",
+    "confidence": 0.4,
+    "calculation": "Open-Meteo forecast for 2026-12-10: low 41.8°F / high 47.1°F, threshold 32°F (below — asking about the low), gap +9.8°F. A forecast is a model prediction, not the measured low — the market resolves on the actual temperature, so this does not settle it.",
+    "basis": "partial-numbers"
+  },
+  "forecasterConsensus": {
+    "matched": false,
+    "deepResearch": {
+      "found": false,
+      "matched_via": "none",
+      "report": null,
+      "storyline_name": null,
+      "research_focus": null,
+      "topic": null,
+      "run_date": null,
+      "market_mappings": null
+    },
+    "round": {
+      "id": "d41663d1-54e2-4091-a6de-5af5ecdbf784",
+      "published_at": "2026-12-04T00:00:11.511021Z",
+      "deadline_at": "2026-12-05T00:00:00Z",
+      "horizon_end_at": "2027-01-04T00:00:00Z",
+      "status": "accepting",
+      "questions": 68,
+      "forecasts": null,
+      "miners": null,
+      "statements_right": null,
+      "statements_wrong": null
+    },
+    "matchedEntities": [],
+    "topMiners": [
+      {
+        "rank": 1,
+        "uid": 237,
+        "score": 28.85749608600165,
+        "forecasts": 507
+      },
+      {
+        "rank": 2,
+        "uid": 192,
+        "score": 28.633337688287938,
+        "forecasts": 578
+      },
+      {
+        "rank": 3,
+        "uid": 11,
+        "score": 26.452557874139963,
+        "forecasts": 562
+      }
+    ],
+    "text": "Numinous deep-research has no storyline matching this question (found:false) — no Numinous forecast to quote for it. Live DKG round d41663d1…: status accepting, 68 questions, deadline 2026-12-05T00:00:00Z, horizon ends 2027-01-04T00:00:00Z. No round question mentions an entity from the market question — the live round is forecasting other entities. Top forecasters this round: #1 uid 237 (score 28.9, 507 forecasts); #2 uid 192 (score 28.6, 578 forecasts); #3 uid 11 (score 26.5, 562 forecasts)."
+  },
+  "crossCheck": "[MOCK verifier] Cross-check (placeholder — live mode runs a second model on SN 64 Chutes):\n- AGREE/DISAGREE cannot be given without a live second opinion.\n- Weakest link: the verdict above comes from the deterministic check of the primary records, not from an LLM judge.\n- Evidence quoted: [1] NWS Central Park forecast (https://api.weather.gov/gridpoints/OKX/34,45/forecast, 2026-12-04T19:27:58.371Z): [{\"name\":\"This Afternoon\",\"temperature\":58,\"tem | [2] Open-Meteo forecast (Central Park) (https://api.open-meteo.com/v1/forecast?latitude=40.7829&longitude=-73.9654&daily=temperature_2m_min,temperature_2m_max&t | [3] Numinous SN 6 — forecaster consensus (https://api.numinouslabs.io/api/v3/dkg/rounds, 2026-12-04T19:28:01.236Z): Numinous deep-research has no storyline matc",
+  "evidence": [
+    {
+      "fact": "[{\"name\":\"This Afternoon\",\"temperature\":58,\"temperatureUnit\":\"F\",\"shortForecast\":\"Partly Sunny\",\"detailedForecast\":\"Partly sunny. High near 58, with temperatures falling to around 54 in the afternoon. East wind around 6 mph.\"},{\"name\":\"Tonight\",\"temperature\":54,\"temperatureUnit\":\"F\",\"shortForecast\":\"Light Rain\",\"detailedForecast\":\"Rain between 7pm and 4am. Cloudy, with a low around 54. South wind around 6 mph. Chance of precipitation is 100%. New rainfall amounts between a quarter and half of an",
+      "source": "https://api.weather.gov/gridpoints/OKX/34,45/forecast",
+      "fetchedAt": "2026-12-04T19:27:58.371Z",
+      "label": "NWS Central Park forecast"
+    },
+    {
+      "fact": "Open-Meteo 7-day forecast (Central Park area, °F): 2026-12-04 low 44.2°F / high 59.2°F; 2026-12-05 low 43.5°F / high 62.6°F; 2026-12-06 low 37.6°F / high 54°F; 2026-12-07 low 44°F / high 64.2°F; 2026-12-08 low 40.3°F / high 51.8°F; 2026-12-09 low 41.5°F / high 51.3°F; 2026-12-10 low 41.8°F / high 47.1°F. This is a forecast, not the settled record — the market resolves on the actual measured low.",
+      "source": "https://api.open-meteo.com/v1/forecast?latitude=40.7829&longitude=-73.9654&daily=temperature_2m_min,temperature_2m_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=7",
+      "fetchedAt": "2026-12-04T19:27:58.851Z",
+      "label": "Open-Meteo forecast (Central Park)"
+    },
+    {
+      "fact": "Numinous deep-research has no storyline matching this question (found:false) — no Numinous forecast to quote for it. Live DKG round d41663d1…: status accepting, 68 questions, deadline 2026-12-05T00:00:00Z, horizon ends 2027-01-04T00:00:00Z. No round question mentions an entity from the market question — the live round is forecasting other entities. Top forecasters this round: #1 uid 237 (score 28.9, 507 forecasts); #2 uid 192 (score 28.6, 578 forecasts); #3 uid 11 (score 26.5, 562 forecasts).",
+      "source": "https://api.numinouslabs.io/api/v3/dkg/rounds",
+      "fetchedAt": "2026-12-04T19:28:01.236Z",
+      "label": "Numinous SN 6 — forecaster consensus"
+    }
+  ],
+  "socialLeads": [],
+  "subnetsUsed": [
+    {
+      "role": "planner",
+      "netuid": 64,
+      "subnet": "Chutes (SN 64)",
+      "live": true
+    },
+    {
+      "role": "searcher",
+      "netuid": 22,
+      "subnet": "Desearch (SN 22)",
+      "live": true,
+      "status": "key missing — fallback search used"
+    },
+    {
+      "role": "data",
+      "netuid": 13,
+      "subnet": "Data Universe (SN 13)",
+      "live": true,
+      "status": "key missing — skipped"
+    },
+    {
+      "role": "forecaster consensus",
+      "netuid": 6,
+      "subnet": "Numinous (SN 6)",
+      "live": true,
+      "status": "no matching forecast — round snapshot recorded"
+    },
+    {
+      "role": "reasoner",
+      "netuid": 64,
+      "subnet": "Chutes (SN 64)",
+      "live": true
+    },
+    {
+      "role": "verifier",
+      "netuid": 64,
+      "subnet": "Chutes (SN 64) — second model, same subnet",
+      "live": true
+    }
+  ],
+  "registry": [
+    {
+      "netuid": 6,
+      "name": "Numinous",
+      "live": true,
+      "status": "active",
+      "participants": 256,
+      "tempo": 360,
+      "website": "https://numinouslabs.io/",
+      "repo": "https://github.com/numinouslabs/numinous"
+    },
+    {
+      "netuid": 13,
+      "name": "Data Universe",
+      "live": true,
+      "status": "active",
+      "participants": 256,
+      "tempo": 360,
+      "website": "https://datauniverse.macrocosmos.ai/",
+      "repo": "https://github.com/macrocosm-os/data-universe"
+    },
+    {
+      "netuid": 22,
+      "name": "Desearch",
+      "live": true,
+      "status": "active",
+      "participants": 256,
+      "tempo": 360,
+      "website": "https://desearch.ai",
+      "repo": "https://github.com/datura-ai/desearch"
+    },
+    {
+      "netuid": 64,
+      "name": "Chutes",
+      "live": true,
+      "status": "active",
+      "participants": 256,
+      "tempo": 360,
+      "website": "https://chutes.ai",
+      "repo": "https://github.com/chutesai/chutes"
+    }
+  ],
+  "steps": [
+    {
+      "step": "registry",
+      "detail": "Live registry checked: 4/4 project subnets live"
+    },
+    {
+      "step": "planner",
+      "detail": "[MOCK planner] Plan (placeholder — live mode runs this on SN 64 Chutes):\n- Resolution criterion: below 32°F on Dec 10, 2026?.\n- Primary source: the official record for the thing being measured (see evidence below), not news coverage.\n- Queries: official statistics / forecast / release index for the "
+    },
+    {
+      "step": "searcher",
+      "detail": "Fallback web search: 0 hits (Desearch key not configured)"
+    },
+    {
+      "step": "dataverse",
+      "detail": "SN 13 skipped (no MC_API key)"
+    },
+    {
+      "step": "forecaster",
+      "detail": "SN 6: no matching Numinous forecast (round accepting)"
+    },
+    {
+      "step": "deterministic",
+      "detail": "UNCLEAR (confidence 0.4, basis: partial-numbers)"
+    },
+    {
+      "step": "reasoner",
+      "detail": "[MOCK reasoner] Reasoning (placeholder — live mode runs this on SN 64 Chutes):\n- [1] NWS Central Park forecast (https://api.weather.gov/gridpoints/OKX/34,45/forecast, 2026-12-04T19:27:58.371Z): [{\"name\":\"This Afternoon\",\"temperature\":58,\"temperatureUnit\":\"F\",\"shortForecast\":\"Partly Sunny\",\"detailedF"
+    },
+    {
+      "step": "verifier",
+      "detail": "SN 64 second-model cross-check (SN 1 Apex chat API retired)"
+    }
+  ],
+  "mock": true,
+  "mockNotice": "MOCK — no live Bittensor subnet call was made (no gateway API key configured). Set CHUTES_API_KEY in .env to call live subnets on SN 64 Chutes."
+}
+
+--- SUMMARY ---
+Question: Will the low temperature in Central Park be below 32°F on Dec 10, 2026?
+Verdict:  UNCLEAR (MOCK — no live subnet call)
+Confidence: 0.4 (basis: partial-numbers)
+Calculation: Open-Meteo forecast for 2026-12-10: low 41.8°F / high 47.1°F, threshold 32°F (below — asking about the low), gap +9.8°F. A forecast is a model prediction, not the measured low — the market resolves on the actual temperature, so this does not settle it.
+Evidence items: 3
+ - [NWS Central Park forecast] https://api.weather.gov/gridpoints/OKX/34,45/forecast
+ - [Open-Meteo forecast (Central Park)] https://api.open-meteo.com/v1/forecast?latitude=40.7829&longitude=-73.9654&daily=temperature_2m_min,temperature_2m_max&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=7
+ - [Numinous SN 6 — forecaster consensus] https://api.numinouslabs.io/api/v3/dkg/rounds
+Subnets used: SN 64 Chutes (SN 64), SN 22 Desearch (SN 22) (key missing — fallback search used), SN 13 Data Universe (SN 13) (key missing — skipped), SN 6 Numinous (SN 6) (no matching forecast — round snapshot recorded), SN 64 Chutes (SN 64), SN 64 Chutes (SN 64) — second model, same subnet
+Distinct subnets: 4 → multi-subnet bonus +8

@@ -1,0 +1,130 @@
+{
+  "question": "What was US consumer price inflation in 2024?",
+  "verdict": "UNCLEAR",
+  "confidence": 0.4,
+  "calculation": "World Bank: US consumer-price inflation was 2.95% in 2024 (World Bank indicator FP.CPI.TOTL.ZG, last updated 2026-11-11).",
+  "deterministic": {
+    "verdict": "UNCLEAR",
+    "confidence": 0.4,
+    "calculation": "World Bank: US consumer-price inflation was 2.95% in 2024 (World Bank indicator FP.CPI.TOTL.ZG, last updated 2026-11-11).",
+    "basis": "partial-numbers"
+  },
+  "crossCheck": "[MOCK verifier] Cross-check (placeholder — live mode runs a second model on SN 64 Chutes):\n- AGREE/DISAGREE cannot be given without a live second opinion.\n- Weakest link: the verdict above comes from the deterministic check of the primary records, not from an LLM judge.\n- Evidence quoted: [1] World Bank — inflation, consumer prices (annual %) (https://api.worldbank.org/v2/country/USA/indicator/FP.CPI.TOTL.ZG?format=json&date=2020:2026&per_page=10",
+  "evidence": [
+    {
+      "fact": "US consumer-price inflation was 2.95% in 2024 (World Bank indicator FP.CPI.TOTL.ZG, last updated 2026-11-11).",
+      "source": "https://api.worldbank.org/v2/country/USA/indicator/FP.CPI.TOTL.ZG?format=json&date=2020:2026&per_page=10",
+      "fetchedAt": "2026-12-04T19:01:31.999Z",
+      "label": "World Bank — inflation, consumer prices (annual %)"
+    }
+  ],
+  "socialLeads": [],
+  "subnetsUsed": [
+    {
+      "role": "planner",
+      "netuid": 64,
+      "subnet": "Chutes (SN 64)",
+      "live": true
+    },
+    {
+      "role": "searcher",
+      "netuid": 22,
+      "subnet": "Desearch (SN 22)",
+      "live": true,
+      "status": "key missing — fallback search used"
+    },
+    {
+      "role": "data",
+      "netuid": 13,
+      "subnet": "Data Universe (SN 13)",
+      "live": true,
+      "status": "key missing — skipped"
+    },
+    {
+      "role": "reasoner",
+      "netuid": 64,
+      "subnet": "Chutes (SN 64)",
+      "live": true
+    },
+    {
+      "role": "verifier",
+      "netuid": 64,
+      "subnet": "Chutes (SN 64) — second model, same subnet",
+      "live": true
+    }
+  ],
+  "registry": [
+    {
+      "netuid": 13,
+      "name": "Data Universe",
+      "live": true,
+      "status": "active",
+      "participants": 256,
+      "tempo": 360,
+      "website": "https://datauniverse.macrocosmos.ai/",
+      "repo": "https://github.com/macrocosm-os/data-universe"
+    },
+    {
+      "netuid": 22,
+      "name": "Desearch",
+      "live": true,
+      "status": "active",
+      "participants": 256,
+      "tempo": 360,
+      "website": "https://desearch.ai",
+      "repo": "https://github.com/datura-ai/desearch"
+    },
+    {
+      "netuid": 64,
+      "name": "Chutes",
+      "live": true,
+      "status": "active",
+      "participants": 256,
+      "tempo": 360,
+      "website": "https://chutes.ai",
+      "repo": "https://github.com/chutesai/chutes"
+    }
+  ],
+  "steps": [
+    {
+      "step": "registry",
+      "detail": "Live registry checked: 3/3 project subnets live"
+    },
+    {
+      "step": "planner",
+      "detail": "[MOCK planner] Plan (placeholder — live mode runs this on SN 64 Chutes):\n- Resolution criterion: the threshold stated in the question.\n- Primary source: the official record for the thing being measured (see evidence below), not news coverage.\n- Queries: official statistics / forecast / release index"
+    },
+    {
+      "step": "searcher",
+      "detail": "Fallback web search: 0 hits (Desearch key not configured)"
+    },
+    {
+      "step": "dataverse",
+      "detail": "SN 13 skipped (no MC_API key)"
+    },
+    {
+      "step": "deterministic",
+      "detail": "UNCLEAR (confidence 0.4, basis: partial-numbers)"
+    },
+    {
+      "step": "reasoner",
+      "detail": "[MOCK reasoner] Reasoning (placeholder — live mode runs this on SN 64 Chutes):\n- [1] World Bank — inflation, consumer prices (annual %) (https://api.worldbank.org/v2/country/USA/indicator/FP.CPI.TOTL.ZG?format=json&date=2020:2026&per_page=10, 2026-12-04T19:01:31.999Z): US consumer-price inflation wa"
+    },
+    {
+      "step": "verifier",
+      "detail": "SN 64 second-model cross-check (SN 1 Apex chat API retired)"
+    }
+  ],
+  "mock": true,
+  "mockNotice": "MOCK — no live Bittensor subnet call was made (no gateway API key configured). Set CHUTES_API_KEY in .env to call live subnets on SN 64 Chutes."
+}
+
+--- SUMMARY ---
+Question: What was US consumer price inflation in 2024?
+Verdict:  UNCLEAR (MOCK — no live subnet call)
+Confidence: 0.4 (basis: partial-numbers)
+Calculation: World Bank: US consumer-price inflation was 2.95% in 2024 (World Bank indicator FP.CPI.TOTL.ZG, last updated 2026-11-11).
+Evidence items: 1
+ - [World Bank — inflation, consumer prices (annual %)] https://api.worldbank.org/v2/country/USA/indicator/FP.CPI.TOTL.ZG?format=json&date=2020:2026&per_page=10
+Subnets used: SN 64 Chutes (SN 64), SN 22 Desearch (SN 22) (key missing — fallback search used), SN 13 Data Universe (SN 13) (key missing — skipped), SN 64 Chutes (SN 64), SN 64 Chutes (SN 64) — second model, same subnet
+Distinct subnets: 3 → multi-subnet bonus +6

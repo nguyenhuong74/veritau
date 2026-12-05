@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriTau — Evidence agent for prediction markets (Bittensor)</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+  h1 { font-size: 1.6rem; margin-bottom: 0; } .sub { color: #555; }
+  textarea { width: 100%; min-height: 4rem; font: inherit; padding: .5rem; box-sizing: border-box; }
+  button { font: inherit; padding: .5rem 1rem; cursor: pointer; }
+  button.ex { padding: .2rem .6rem; font-size: .85rem; margin: .1rem; }
+  .mock { background: #fff3cd; border: 1px solid #e6c200; padding: .75rem; margin: 1rem 0; }
+  .verdict { font-size: 1.4rem; font-weight: bold; }
+  .verdict.yes { color: #146c2e; } .verdict.no { color: #9b1c1c; } .verdict.unclear { color: #6b5b00; }
+  .ev { border-top: 1px solid #ddd; padding: .5rem 0; }
+  .subnet { display: inline-block; background: #eef; border-radius: 4px; padding: .1rem .4rem; margin: .1rem; font-size: .85rem; }
+  .subnet.off { background: #f0f0f0; color: #777; }
+  .bonus { display: inline-block; background: #e6f4ea; border: 1px solid #34a853; border-radius: 4px; padding: .1rem .5rem; font-size: .9rem; }
+  pre { white-space: pre-wrap; background: #f6f6f6; padding: .75rem; overflow: auto; }
+  small { color: #666; }
+  ol.steps { padding-left: 1.2rem; } ol.steps li { margin: .2rem 0; }
+  .conf { font-size: .95rem; color: #333; }
+</style>
+</head>
+<body>
+<h1>VeriTau</h1>
+<p class="sub">An AI evidence agent for prediction markets, powered by <b>Bittensor subnets</b>.
+Type a market question — the agent finds the <b>primary record</b> that decides it, does the calculation, and gives a verdict with citations.
+Every reasoning step runs on a Bittensor subnet (SN 64 Chutes · SN 22 Desearch · SN 13 Data Universe · SN 6 Numinous forecaster consensus); the arithmetic is checked deterministically, so you can verify it without trusting the LLM.</p>
+<p>Try:
+<button class="ex" data-q="Has Node.js v26.14.0 been released?">Node.js v26.14.0 released?</button>
+<button class="ex" data-q="Has Go 1.27.5 been released?">Go 1.27.5 released?</button>
+<button class="ex" data-q="Will the Rhine water level at Kaub be below 85 cm at 12:00 UTC on Dec 7, 2026?">Rhine at Kaub below 85 cm?</button>
+<button class="ex" data-q="Will English Wikipedia reach 7,275,500 articles by Dec 10, 2026?">Wikipedia 7,275,500 articles?</button>
+<button class="ex" data-q="Is Bitcoin above $50,000?">Bitcoin above $50,000?</button>
+<button class="ex" data-q="What was US consumer price inflation in 2024?">US inflation 2024?</button>
+<button class="ex" data-q="Will the low temperature in Central Park be below 32°F on Dec 10, 2026?">Central Park below 32°F?</button>
+<button class="ex" data-q="Will the United States impose new sanctions on Russia in December 2026?">US sanctions on Russia? (Numinous check)</button>
+</p>
+<textarea id="q" placeholder="Paste a prediction-market question…">Will the Rhine water level at Kaub be below 85 cm at 12:00 UTC on Dec 7, 2026?</textarea>
+<p><button id="go">Find evidence</button> <span id="status"></span></p>
+<div id="out"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+document.querySelectorAll("button.ex").forEach(b => b.onclick = () => { $("q").value = b.dataset.q; $("go").click(); });
+$("go").onclick = async () => {
+  $("status").textContent = "Working — checking the live subnet registry, searching primary sources…";
+  $("out").innerHTML = "";
+  const res = await fetch("/api/evidence", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: $("q").value }) });
+  const r = await res.json();
+  $("status").textContent = "";
+  if (r.error) { $("out").innerHTML = "<p>Error: " + esc(r.error) + "</p>"; return; }
+  const distinct = new Set(r.subnetsUsed.map(s => s.netuid)).size;
+  const bonus = { 1: 0, 2: 3, 3: 6, 4: 8 }[distinct] ?? 10;
+  const vcls = r.verdict === "YES" ? "yes" : r.verdict === "NO" ? "no" : "unclear";
+  const ev = r.evidence.map(e => `<div class="ev"><b>${esc(e.label)}</b><br><small>${esc(e.source)} · fetched ${esc(e.fetchedAt)}</small><br>${esc(e.fact)}</div>`).join("") || "<p>No primary evidence could be fetched.</p>";
+  const steps = (r.steps || []).map(s => `<li><b>${esc(s.step)}</b> — ${esc(s.detail.slice(0, 300))}</li>`).join("");
+  const det = r.deterministic ? `<h3>Calculation — checked deterministically (no LLM)</h3><pre>${esc(r.deterministic.calculation)}</pre><p class="conf">Basis: ${esc(r.deterministic.basis)} · confidence ${r.confidence ?? "—"}</p>` : "";
+  $("out").innerHTML = `
+    ${r.mock ? `<div class="mock">${esc(r.mockNotice)}</div>` : ""}
+    <p class="verdict ${vcls}">Verdict: ${esc(r.verdict)}</p>
+    <p><span class="bonus">${distinct} distinct Bittensor subnets → multi-subnet bonus +${bonus}</span></p>
+    <p><b>Subnets used:</b> ${r.subnetsUsed.map(s => `<span class="subnet${s.live === false ? " off" : ""}">SN ${s.netuid} · ${esc(s.subnet)} (${esc(s.role)})${s.status ? " — " + esc(s.status) : ""}${s.live === false ? " — not live" : ""}</span>`).join(" ")}</p>
+    ${det}
+    <h3>Reasoning (SN 64 Chutes${r.mock ? " — mock placeholder" : ""})</h3><pre>${esc(r.calculation)}</pre>
+    <h3>Cross-check (second opinion — different model, same subnet SN 64)</h3><pre>${esc(r.crossCheck)}</pre>
+    <h3>Pipeline steps</h3><ol class="steps">${steps}</ol>
+    <h3>Evidence — primary records</h3>${ev}
+    ${r.socialLeads && r.socialLeads.length ? `<h3>Social leads (SN 13 — leads only, never the verdict)</h3><pre>${esc(JSON.stringify(r.socialLeads, null, 2))}</pre>` : ""}`;
+};
+</script>
+</body>
+</html>

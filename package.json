@@ -1,0 +1,17 @@
+{
+  "description": "VeriTau \u2014 an AI evidence agent for prediction markets, powered by Bittensor subnets. 2026 Bittensor Global Hackathon, Track 3.",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "name": "veritau",
+  "private": true,
+  "scripts": {
+    "demo": "node src/cli.mjs \"Will the Rhine water level at Kaub be below 85 cm at 12:00 UTC on Dec 7, 2026?\"",
+    "serve": "node src/server.mjs",
+    "start": "node src/cli.mjs --help",
+    "test": "node --test test/agent.test.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
